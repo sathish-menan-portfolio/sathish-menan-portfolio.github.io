@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sathish-menan-portfolio.github.io/sitemap.xml
