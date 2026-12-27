@@ -1618,14 +1618,14 @@
     }
 
     /* =====================================================================
-       BOTANICAL & SPATIAL BREAKDOWN (2027 ASYMMETRIC BENTO GRID)
+       BOTANICAL & SPATIAL BREAKDOWN (3 TEST LAYOUT OPTIONS)
     ===================================================================== */
     .breakdown-header {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
       gap: 28px;
       align-items: end;
-      margin-bottom: 30px;
+      margin-bottom: 22px;
     }
 
     .breakdown-header p {
@@ -1635,86 +1635,29 @@
       margin: 0;
     }
 
-    .spatial-bento {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .sb-card {
-      position: relative;
-      background: rgba(17, 27, 21, 0.82);
+    .sb-switcher {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      background: rgba(17, 27, 21, 0.72);
       border: 1px solid rgba(149, 213, 178, 0.14);
-      border-radius: 18px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.45s var(--ease-out), border-color 0.35s ease, box-shadow 0.45s var(--ease-out);
     }
 
-    .sb-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(52, 168, 116, 0.42);
-      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.42), 0 0 24px rgba(52, 168, 116, 0.1);
-    }
-
-    .sb-span-7 {
-      grid-column: span 7;
-    }
-
-    .sb-span-5 {
-      grid-column: span 5;
-    }
-
-    .sb-media {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      background: var(--paper);
-      cursor: pointer;
-    }
-
-    .sb-span-7 .sb-media {
-      aspect-ratio: 16 / 9;
-    }
-
-    .sb-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.65s var(--ease-out), filter 0.45s ease;
-    }
-
-    .sb-card:hover .sb-media img {
-      transform: scale(1.045);
-      filter: saturate(1.06) brightness(1.03);
-    }
-
-    .sb-tag {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      z-index: 3;
-      padding: 5px 11px;
-      border-radius: 999px;
+    .sb-switcher-lbl {
       font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.1em;
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--ink);
-      background: rgba(11, 18, 14, 0.78);
-      border: 1px solid rgba(149, 213, 178, 0.22);
-      backdrop-filter: blur(10px);
+      color: var(--accent-warm);
+      margin-right: 6px;
     }
 
-    .sb-body {
-      padding: 20px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      flex: 1;
+    .sb-opt-panel[hidden] {
+      display: none;
     }
 
     .sb-eyebrow {
@@ -1727,7 +1670,7 @@
 
     .sb-title {
       font-family: var(--font-display);
-      font-size: clamp(1.35rem, 2vw, 1.75rem);
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
       font-weight: 600;
       line-height: 1.18;
       color: var(--ink);
@@ -1736,7 +1679,7 @@
 
     .sb-desc {
       font-size: 13.5px;
-      line-height: 1.6;
+      line-height: 1.65;
       color: var(--ink-secondary);
       margin: 0;
     }
@@ -1744,12 +1687,11 @@
     .sb-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 4px;
+      gap: 7px;
     }
 
     .sb-pill {
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
       font-size: 12px;
       color: var(--ink);
@@ -1786,12 +1728,11 @@
     .sb-rows {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-top: 4px;
+      gap: 10px;
     }
 
     .sb-row {
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-radius: 12px;
       background: rgba(22, 36, 28, 0.72);
       border: 1px solid rgba(149, 213, 178, 0.12);
@@ -1804,7 +1745,7 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--accent-warm);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .sb-row-v {
@@ -1813,41 +1754,245 @@
       color: var(--ink);
     }
 
+    /* OPTION 1: Interactive Tabbed Plate Viewer */
+    .sb-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 18px;
+      scrollbar-width: none;
+    }
+
+    .sb-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sb-stage {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(17, 27, 21, 0.82);
+      border: 1px solid rgba(149, 213, 178, 0.16);
+      align-items: center;
+    }
+
+    .sb-stage-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--paper);
+      cursor: pointer;
+    }
+
+    .sb-stage-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s var(--ease-out);
+    }
+
+    .sb-stage-media:hover img {
+      transform: scale(1.04);
+    }
+
+    .sb-stage-info {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* OPTION 2: Alternating Magazine Split */
+    .sb-mag {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .sb-mag-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(17, 27, 21, 0.78);
+      border: 1px solid rgba(149, 213, 178, 0.14);
+    }
+
+    .sb-mag-row.is-flip .sb-mag-media {
+      order: 2;
+    }
+
+    .sb-mag-media {
+      aspect-ratio: 16 / 10;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--paper);
+    }
+
+    .sb-mag-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sb-mag-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 6px 8px;
+    }
+
+    /* OPTION 3: 2x2 Render Grid + Expandable Spec Accordion */
+    .sb-acc-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .sb-acc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .sb-acc-thumb {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(149, 213, 178, 0.16);
+      cursor: pointer;
+      background: var(--paper);
+    }
+
+    .sb-acc-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s var(--ease-out);
+    }
+
+    .sb-acc-thumb:hover img {
+      transform: scale(1.06);
+    }
+
+    .sb-acc-thumb span {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      color: var(--ink);
+      background: rgba(11, 18, 14, 0.8);
+      backdrop-filter: blur(8px);
+    }
+
+    .sb-acc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sb-acc-item {
+      border-radius: 14px;
+      background: rgba(17, 27, 21, 0.8);
+      border: 1px solid rgba(149, 213, 178, 0.14);
+      overflow: hidden;
+      transition: border-color 0.25s ease;
+    }
+
+    .sb-acc-item.open {
+      border-color: rgba(52, 168, 116, 0.44);
+    }
+
+    .sb-acc-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      text-align: left;
+      color: var(--ink);
+      font-size: 14.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .sb-acc-btn small {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-warm);
+      margin-bottom: 2px;
+    }
+
+    .sb-acc-icon {
+      font-family: var(--font-mono);
+      color: var(--leaf);
+      font-size: 16px;
+      transition: transform 0.25s ease;
+    }
+
+    .sb-acc-item.open .sb-acc-icon {
+      transform: rotate(45deg);
+    }
+
+    .sb-acc-panel {
+      display: none;
+      padding: 0 16px 15px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      border-top: 1px solid rgba(149, 213, 178, 0.1);
+      padding-top: 12px;
+    }
+
+    .sb-acc-item.open .sb-acc-panel {
+      display: block;
+    }
+
     @media (max-width: 960px) {
-      .breakdown-header {
+      .breakdown-header,
+      .sb-stage,
+      .sb-mag-row,
+      .sb-acc-layout {
         grid-template-columns: 1fr;
-        gap: 12px;
-        margin-bottom: 22px;
+        gap: 16px;
       }
 
-      .spatial-bento {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .sb-span-7,
-      .sb-span-5 {
-        grid-column: span 1;
-      }
-
-      .sb-span-7 .sb-media {
-        aspect-ratio: 16 / 10;
+      .sb-mag-row.is-flip .sb-mag-media {
+        order: 0;
       }
     }
 
     @media (max-width: 640px) {
-      .spatial-bento {
-        grid-template-columns: 1fr;
-        gap: 14px;
-      }
-
-      .sb-body {
-        padding: 16px;
-        gap: 10px;
+      .sb-stage,
+      .sb-mag-row {
+        padding: 14px;
       }
 
       .sb-metrics {
         grid-template-columns: 1fr;
         gap: 8px;
+      }
+
+      .sb-acc-grid {
+        gap: 10px;
       }
     }
 
@@ -4667,139 +4812,243 @@
           </p>
         </div>
 
-        <div class="spatial-bento">
-          <!-- Tile 1: Wide Arrival Render -->
-          <article class="sb-card sb-span-7">
-            <div class="sb-media plate-frame" data-web-lb data-cursor="VIEW" style="border-radius:0; border:none; box-shadow:none;">
-              <span class="sb-tag">01 • Render</span>
-              <img src="assets/web/resort-arrival.webp"
-                srcset="assets/web/resort-arrival-800.webp 800w, assets/web/resort-arrival-1600.webp 1600w, assets/web/resort-arrival.webp 2000w"
-                sizes="(max-width: 640px) 94vw, (max-width: 1200px) 58vw, 760px" alt="Arrival Sequence"
+        <!-- Layout Preview Switcher -->
+        <div class="sb-switcher" id="sbOptSwitcher" role="tablist" aria-label="Test layout options">
+          <span class="sb-switcher-lbl">Test Layout:</span>
+          <button type="button" class="flip-chip active" data-sb-switch="1" aria-selected="true">1 · Tabbed Viewer</button>
+          <button type="button" class="flip-chip" data-sb-switch="2" aria-selected="false">2 · Magazine Split</button>
+          <button type="button" class="flip-chip" data-sb-switch="3" aria-selected="false">3 · Grid + Accordion</button>
+        </div>
+
+        <!-- OPTION 1: Interactive Tabbed Plate Viewer -->
+        <div class="sb-opt-panel" data-sb-opt="1">
+          <div class="sb-tabs" id="sbTabBtns" role="tablist">
+            <button type="button" class="flip-chip active" data-sb-tab="0">01 · Arrival &amp; Palms</button>
+            <button type="button" class="flip-chip" data-sb-tab="1">02 · Fountain CAD</button>
+            <button type="button" class="flip-chip" data-sb-tab="2">03 · Amphitheatre</button>
+            <button type="button" class="flip-chip" data-sb-tab="3">04 · Gazebo &amp; Terraces</button>
+          </div>
+
+          <div class="sb-stage" data-sb-slide="0">
+            <div class="sb-stage-media plate-frame" data-web-lb data-cursor="VIEW">
+              <img src="assets/web/resort-arrival.webp" alt="Arrival Sequence"
                 data-title="Arrival Sequence & Reception Planting" data-file="assets/web/resort-arrival.webp"
                 loading="lazy" decoding="async" />
             </div>
-            <div class="sb-body">
-              <div>
-                <div class="sb-eyebrow">Arrival Sequence &amp; Reception</div>
-                <h4 class="sb-title">Two-Layer Coastal Entry Canopy</h4>
-              </div>
-              <p class="sb-desc">Lagerstroemia flowering archway framed by Roystonea royal palms and Plumeria, transitioning into layered Ixora and golden Duranta borders.</p>
-            </div>
-          </article>
-
-          <!-- Tile 2: Botanical Palette Card -->
-          <article class="sb-card sb-span-5">
-            <div class="sb-body">
-              <div>
-                <div class="sb-eyebrow">Coastal Flora &amp; Walks</div>
-                <h4 class="sb-title">Resilient Palm Spine &amp; Thematic Walks</h4>
-                <p class="sb-desc" style="margin-top:8px;">Salt-tolerant coastal palms paired with rhythmic tropical flowering thresholds along the spine.</p>
-              </div>
-              <div>
-                <div class="sb-eyebrow" style="margin-bottom:8px;">Signature Coastal Palms</div>
-                <div class="sb-pills">
-                  <span class="sb-pill">Date Palm</span>
-                  <span class="sb-pill">Areca Palm</span>
-                  <span class="sb-pill">Royal Palm</span>
-                  <span class="sb-pill">Coconut</span>
-                  <span class="sb-pill">Bismarckia nobilis</span>
-                </div>
-              </div>
-              <div>
-                <div class="sb-eyebrow" style="margin-bottom:8px;">Thematic Walks</div>
-                <div class="sb-pills">
-                  <span class="sb-pill warm">Blossom Walk</span>
-                  <span class="sb-pill warm">Scarlet Lounge</span>
-                  <span class="sb-pill warm">Bridge-Side Grove</span>
-                </div>
+            <div class="sb-stage-info">
+              <div class="sb-eyebrow">01 · Arrival Sequence &amp; Coastal Flora</div>
+              <h4 class="sb-title">Two-Layer Coastal Entry Canopy</h4>
+              <p class="sb-desc">Lagerstroemia flowering archway framed by Roystonea royal palms and Plumeria, leading into thematic coastal walks.</p>
+              <div class="sb-pills">
+                <span class="sb-pill">Date Palm</span>
+                <span class="sb-pill">Areca Palm</span>
+                <span class="sb-pill">Royal Palm</span>
+                <span class="sb-pill">Coconut</span>
+                <span class="sb-pill">Bismarckia nobilis</span>
+                <span class="sb-pill warm">Blossom Walk</span>
+                <span class="sb-pill warm">Scarlet Lounge</span>
               </div>
             </div>
-          </article>
+          </div>
 
-          <!-- Tile 3: Grand Fountain CAD + Dimensions -->
-          <article class="sb-card sb-span-5">
-            <div class="sb-media plate-frame" data-web-lb data-cursor="VIEW" style="border-radius:0; border:none; box-shadow:none;">
-              <span class="sb-tag">02 • AutoCAD 2D</span>
-              <img src="assets/web/resort-fountain-cad.webp"
-                srcset="assets/web/resort-fountain-cad-800.webp 800w, assets/web/resort-fountain-cad-1600.webp 1600w, assets/web/resort-fountain-cad.webp 2000w"
-                sizes="(max-width: 640px) 94vw, (max-width: 1200px) 42vw, 540px" alt="Grand Fountain Court"
+          <div class="sb-stage" data-sb-slide="1" hidden>
+            <div class="sb-stage-media plate-frame" data-web-lb data-cursor="VIEW">
+              <img src="assets/web/resort-fountain-cad.webp" alt="Grand Fountain Court"
                 data-title="Grand Fountain Court — AutoCAD 2D (9945 mm)" data-file="assets/web/resort-fountain-cad.webp"
                 loading="lazy" decoding="async" />
             </div>
-            <div class="sb-body">
-              <div>
-                <div class="sb-eyebrow">Precision Stone Geometry</div>
-                <h4 class="sb-title">Grand Fountain Court</h4>
-              </div>
+            <div class="sb-stage-info">
+              <div class="sb-eyebrow">02 · Precision AutoCAD 2D</div>
+              <h4 class="sb-title">Grand Fountain Court</h4>
+              <p class="sb-desc">Concentric scalloped stone basin with umbrella jet, bordered by contrasting tropical foliage beds.</p>
               <div class="sb-metrics">
                 <div class="sb-metric"><strong>9945 mm</strong><span>Scalloped Basin</span></div>
-                <div class="sb-metric"><strong>993 mm</strong><span>Ixora Bed</span></div>
+                <div class="sb-metric"><strong>993 mm</strong><span>Ixora coccinea Bed</span></div>
                 <div class="sb-metric"><strong>868 mm</strong><span>Spider Lily Border</span></div>
               </div>
             </div>
-          </article>
+          </div>
 
-          <!-- Tile 4: Wide Gazebo & Bridge Render -->
-          <article class="sb-card sb-span-7">
-            <div class="sb-media plate-frame" data-web-lb data-cursor="VIEW" style="border-radius:0; border:none; box-shadow:none;">
-              <span class="sb-tag">03 • Waterfront Render</span>
-              <img src="assets/web/resort-gazebo.webp"
-                srcset="assets/web/resort-gazebo-800.webp 800w, assets/web/resort-gazebo-1600.webp 1600w, assets/web/resort-gazebo.webp 2000w"
-                sizes="(max-width: 640px) 94vw, (max-width: 1200px) 58vw, 760px" alt="Floating Gazebo"
-                data-title="Floating Octagonal Gazebo & Arched Timber Bridge" data-file="assets/web/resort-gazebo.webp"
+          <div class="sb-stage" data-sb-slide="2" hidden>
+            <div class="sb-stage-media plate-frame" data-web-lb data-cursor="VIEW">
+              <img src="assets/web/resort-amphitheatre-detail.webp" alt="Sunrise Amphitheatre"
+                data-title="Sunrise View Amphitheatre — Brass Rails & Podium" data-file="assets/web/resort-amphitheatre-detail.webp"
                 loading="lazy" decoding="async" />
             </div>
-            <div class="sb-body">
-              <div>
-                <div class="sb-eyebrow">Waterfront Pavilion &amp; Crossing</div>
-                <h4 class="sb-title">Floating Octagonal Gazebo &amp; Timber Bridge</h4>
-              </div>
-              <p class="sb-desc">Stone Buddha focal point framed by 4 Date Palms and bamboo screening, approached across an arched timber bridge flanked by Copper Pod, Traveler’s Palm, Hibiscus &amp; Heliconia.</p>
-            </div>
-          </article>
-
-          <!-- Tile 5: Wide Amphitheatre Render -->
-          <article class="sb-card sb-span-7">
-            <div class="sb-media plate-frame" data-web-lb data-cursor="VIEW" style="border-radius:0; border:none; box-shadow:none;">
-              <span class="sb-tag">04 • Detail Render</span>
-              <img src="assets/web/resort-amphitheatre-detail.webp"
-                srcset="assets/web/resort-amphitheatre-detail-800.webp 800w, assets/web/resort-amphitheatre-detail-1600.webp 1600w, assets/web/resort-amphitheatre-detail.webp 2000w"
-                sizes="(max-width: 640px) 94vw, (max-width: 1200px) 58vw, 760px" alt="Sunrise Amphitheatre"
-                data-title="Sunrise View Amphitheatre — Brass Rails & Podium"
-                data-file="assets/web/resort-amphitheatre-detail.webp" loading="lazy" decoding="async" />
-            </div>
-            <div class="sb-body">
-              <div>
-                <div class="sb-eyebrow">Coastal Horizon Seating</div>
-                <h4 class="sb-title">Sunrise View Amphitheatre &amp; Outdoor Screen</h4>
-              </div>
+            <div class="sb-stage-info">
+              <div class="sb-eyebrow">03 · Coastal Horizon Seating</div>
+              <h4 class="sb-title">Sunrise View Amphitheatre &amp; Lawn</h4>
               <p class="sb-desc">Stepped stone seating with brass handrails and an open-air podium oriented toward the coastal horizon.</p>
-            </div>
-          </article>
-
-          <!-- Tile 6: Terraces & Lawn Specs -->
-          <article class="sb-card sb-span-5">
-            <div class="sb-body">
-              <div>
-                <div class="sb-eyebrow">Programmatic Zones</div>
-                <h4 class="sb-title">Terraces &amp; Gathering Lawn</h4>
-              </div>
               <div class="sb-rows">
-                <div class="sb-row">
-                  <span class="sb-row-k">Modular Terraces (3 Tiers)</span>
-                  <span class="sb-row-v">L01 Pergola • L02 Pool &amp; Lounge • L03 Party Hall</span>
-                </div>
                 <div class="sb-row">
                   <span class="sb-row-k">Get-Together Lawn</span>
                   <span class="sb-row-v">Red Carpet Gulmohar Grove &amp; Canopy Pavilion</span>
                 </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sb-stage" data-sb-slide="3" hidden>
+            <div class="sb-stage-media plate-frame" data-web-lb data-cursor="VIEW">
+              <img src="assets/web/resort-gazebo.webp" alt="Floating Gazebo"
+                data-title="Floating Octagonal Gazebo & Arched Timber Bridge" data-file="assets/web/resort-gazebo.webp"
+                loading="lazy" decoding="async" />
+            </div>
+            <div class="sb-stage-info">
+              <div class="sb-eyebrow">04 · Waterfront &amp; Terraces</div>
+              <h4 class="sb-title">Floating Octagonal Gazebo &amp; Timber Bridge</h4>
+              <p class="sb-desc">Stone Buddha focal point framed by 4 Date Palms and bamboo screening, approached across an arched timber bridge.</p>
+              <div class="sb-rows">
                 <div class="sb-row">
                   <span class="sb-row-k">Arched Bridge Planting</span>
                   <span class="sb-row-v">Copper Pod → Traveler’s Palm → Hibiscus &amp; Heliconia</span>
                 </div>
+                <div class="sb-row">
+                  <span class="sb-row-k">Modular Terraces (3 Tiers)</span>
+                  <span class="sb-row-v">L01 Pergola • L02 Pool &amp; Lounge • L03 Party Hall</span>
+                </div>
               </div>
             </div>
-          </article>
+          </div>
+        </div>
+
+        <!-- OPTION 2: Alternating Magazine Split -->
+        <div class="sb-opt-panel" data-sb-opt="2" hidden>
+          <div class="sb-mag">
+            <article class="sb-mag-row">
+              <div class="sb-mag-media plate-frame" data-web-lb data-cursor="VIEW">
+                <img src="assets/web/resort-arrival.webp" alt="Arrival Sequence"
+                  data-title="Arrival Sequence & Reception Planting" data-file="assets/web/resort-arrival.webp"
+                  loading="lazy" decoding="async" />
+              </div>
+              <div class="sb-mag-body">
+                <div class="sb-eyebrow">01 · Arrival &amp; Coastal Palms</div>
+                <h4 class="sb-title">Arrival Sequence &amp; Thematic Walks</h4>
+                <p class="sb-desc">Lagerstroemia archway framed by Roystonea and Plumeria, anchored by Date, Areca, Royal, Coconut &amp; Bismarckia palms across Blossom Walk, Scarlet Lounge &amp; Bridge-Side Grove.</p>
+              </div>
+            </article>
+
+            <article class="sb-mag-row is-flip">
+              <div class="sb-mag-media plate-frame" data-web-lb data-cursor="VIEW">
+                <img src="assets/web/resort-fountain-cad.webp" alt="Grand Fountain Court"
+                  data-title="Grand Fountain Court — AutoCAD 2D (9945 mm)" data-file="assets/web/resort-fountain-cad.webp"
+                  loading="lazy" decoding="async" />
+              </div>
+              <div class="sb-mag-body">
+                <div class="sb-eyebrow">02 · Precision AutoCAD 2D</div>
+                <h4 class="sb-title">Grand Fountain Court</h4>
+                <p class="sb-desc">9945 mm scalloped basin with umbrella jet, surrounded by a 993 mm Ixora coccinea inner bed and 868 mm Hymenocallis littoralis coastal border.</p>
+              </div>
+            </article>
+
+            <article class="sb-mag-row">
+              <div class="sb-mag-media plate-frame" data-web-lb data-cursor="VIEW">
+                <img src="assets/web/resort-amphitheatre-detail.webp" alt="Sunrise Amphitheatre"
+                  data-title="Sunrise View Amphitheatre — Brass Rails & Podium" data-file="assets/web/resort-amphitheatre-detail.webp"
+                  loading="lazy" decoding="async" />
+              </div>
+              <div class="sb-mag-body">
+                <div class="sb-eyebrow">03 · Horizon &amp; Gathering</div>
+                <h4 class="sb-title">Sunrise Amphitheatre &amp; Modular Terraces</h4>
+                <p class="sb-desc">Stepped stone seating with brass handrails and outdoor screen, paired with 3-tier Modular Terraces (L01 Pergola • L02 Pool &amp; Lounge • L03 Party Hall) and Red Carpet Gulmohar Lawn.</p>
+              </div>
+            </article>
+
+            <article class="sb-mag-row is-flip">
+              <div class="sb-mag-media plate-frame" data-web-lb data-cursor="VIEW">
+                <img src="assets/web/resort-gazebo.webp" alt="Floating Gazebo"
+                  data-title="Floating Octagonal Gazebo & Arched Timber Bridge" data-file="assets/web/resort-gazebo.webp"
+                  loading="lazy" decoding="async" />
+              </div>
+              <div class="sb-mag-body">
+                <div class="sb-eyebrow">04 · Waterfront Craft</div>
+                <h4 class="sb-title">Floating Octagonal Gazebo &amp; Timber Bridge</h4>
+                <p class="sb-desc">Stone Buddha with 4 Date Palms and bamboo screen, reached over an arched timber bridge lined with Copper Pod, Traveler’s Palm, Hibiscus &amp; Heliconia.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- OPTION 3: 2x2 Render Grid + Expandable Spec Accordion -->
+        <div class="sb-opt-panel" data-sb-opt="3" hidden>
+          <div class="sb-acc-layout">
+            <div class="sb-acc-grid">
+              <div class="sb-acc-thumb plate-frame" data-web-lb data-cursor="VIEW">
+                <img src="assets/web/resort-arrival.webp" alt="Arrival Sequence"
+                  data-title="Arrival Sequence & Reception Planting" data-file="assets/web/resort-arrival.webp"
+                  loading="lazy" decoding="async" />
+                <span>Arrival Sequence</span>
+              </div>
+              <div class="sb-acc-thumb plate-frame" data-web-lb data-cursor="VIEW">
+                <img src="assets/web/resort-fountain-cad.webp" alt="Grand Fountain Court"
+                  data-title="Grand Fountain Court — AutoCAD 2D (9945 mm)" data-file="assets/web/resort-fountain-cad.webp"
+                  loading="lazy" decoding="async" />
+                <span>Fountain CAD (9945 mm)</span>
+              </div>
+              <div class="sb-acc-thumb plate-frame" data-web-lb data-cursor="VIEW">
+                <img src="assets/web/resort-amphitheatre-detail.webp" alt="Sunrise Amphitheatre"
+                  data-title="Sunrise View Amphitheatre — Brass Rails & Podium" data-file="assets/web/resort-amphitheatre-detail.webp"
+                  loading="lazy" decoding="async" />
+                <span>Sunrise Amphitheatre</span>
+              </div>
+              <div class="sb-acc-thumb plate-frame" data-web-lb data-cursor="VIEW">
+                <img src="assets/web/resort-gazebo.webp" alt="Floating Gazebo"
+                  data-title="Floating Octagonal Gazebo & Arched Timber Bridge" data-file="assets/web/resort-gazebo.webp"
+                  loading="lazy" decoding="async" />
+                <span>Floating Gazebo &amp; Bridge</span>
+              </div>
+            </div>
+
+            <div class="sb-acc-list" id="sbAccList">
+              <div class="sb-acc-item open">
+                <button type="button" class="sb-acc-btn">
+                  <div><small>Coastal Flora</small>Signature Palms &amp; Thematic Walks</div>
+                  <span class="sb-acc-icon">+</span>
+                </button>
+                <div class="sb-acc-panel">
+                  <strong>Palms:</strong> Date • Areca • Royal • Coconut • Bismarckia nobilis<br>
+                  <strong>Walks:</strong> Blossom Walk • Scarlet Lounge • Bridge-Side Grove
+                </div>
+              </div>
+              <div class="sb-acc-item">
+                <button type="button" class="sb-acc-btn">
+                  <div><small>Threshold 01</small>Arrival Sequence &amp; Reception</div>
+                  <span class="sb-acc-icon">+</span>
+                </button>
+                <div class="sb-acc-panel">
+                  Lagerstroemia flowering archway framed by Roystonea royal palms and Plumeria with layered reception planting.
+                </div>
+              </div>
+              <div class="sb-acc-item">
+                <button type="button" class="sb-acc-btn">
+                  <div><small>AutoCAD 2D</small>Grand Fountain Court Dimensions</div>
+                  <span class="sb-acc-icon">+</span>
+                </button>
+                <div class="sb-acc-panel">
+                  9945 mm scalloped basin &amp; umbrella jet • 993 mm inner bed (Ixora coccinea) • 868 mm outer border (Hymenocallis littoralis).
+                </div>
+              </div>
+              <div class="sb-acc-item">
+                <button type="button" class="sb-acc-btn">
+                  <div><small>Waterfront</small>Floating Gazebo &amp; Arched Bridge</div>
+                  <span class="sb-acc-icon">+</span>
+                </button>
+                <div class="sb-acc-panel">
+                  Octagonal gazebo with Stone Buddha, 4 Date Palms &amp; bamboo screen; timber bridge planted with Copper Pod → Traveler’s Palm → Hibiscus &amp; Heliconia.
+                </div>
+              </div>
+              <div class="sb-acc-item">
+                <button type="button" class="sb-acc-btn">
+                  <div><small>Program</small>Modular Terraces &amp; Gathering Lawn</div>
+                  <span class="sb-acc-icon">+</span>
+                </button>
+                <div class="sb-acc-panel">
+                  <strong>3-Tier Terraces:</strong> L01 Pergola • L02 Pool &amp; Lounge • L03 Party Hall<br>
+                  <strong>Get-Together Lawn:</strong> Red Carpet Gulmohar Grove &amp; Canopy Pavilion
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- Interactive 3D Model Spotlight -->
@@ -7138,6 +7387,43 @@
       layout(pos);
       syncMeta();
       setPlaying(playing);
+    })();
+
+    /* Botanical & Spatial Breakdown: 3 layout options switcher */
+    (function () {
+      const root = document.getElementById('botanicalBreakdown');
+      if (!root) return;
+      root.querySelectorAll('[data-sb-switch]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const opt = btn.dataset.sbSwitch;
+          root.querySelectorAll('[data-sb-switch]').forEach(b => {
+            const on = b === btn;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', String(on));
+          });
+          root.querySelectorAll('[data-sb-opt]').forEach(p => {
+            p.hidden = p.dataset.sbOpt !== opt;
+          });
+          if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+        });
+      });
+
+      root.querySelectorAll('[data-sb-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = btn.dataset.sbTab;
+          root.querySelectorAll('[data-sb-tab]').forEach(b => b.classList.toggle('active', b === btn));
+          root.querySelectorAll('[data-sb-slide]').forEach(s => { s.hidden = s.dataset.sbSlide !== idx; });
+        });
+      });
+
+      root.querySelectorAll('#sbAccList .sb-acc-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.sb-acc-item');
+          const willOpen = !item.classList.contains('open');
+          root.querySelectorAll('#sbAccList .sb-acc-item').forEach(el => el.classList.remove('open'));
+          if (willOpen) item.classList.add('open');
+        });
+      });
     })();
   </script>
 
