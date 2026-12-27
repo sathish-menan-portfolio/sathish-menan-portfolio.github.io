@@ -7322,18 +7322,28 @@
         triggerFocus = null;
       }
 
+      const movePreview = e => {
+        const x = Math.min(window.innerWidth - 170, Math.max(170, e.clientX + 180));
+        const y = Math.min(window.innerHeight - 110, Math.max(110, e.clientY));
+        preview.style.left = `${x}px`;
+        preview.style.top = `${y}px`;
+      };
+
+      // Preload the 4 case study images so hover preview is instant
+      keys.forEach(k => { const im = new Image(); im.src = CASES[k].image; });
+
       rows.forEach(row => {
         row.addEventListener('click', () => openCase(row.dataset.case, row));
-        if (preview && previewImg && !reducedMotion) {
+        if (preview && previewImg) {
           row.addEventListener('pointerenter', e => {
-            if (e.pointerType !== 'mouse') return;
+            if (e.pointerType === 'touch') return;
             previewImg.src = row.dataset.image || '';
+            movePreview(e);
             preview.classList.add('is-visible');
           });
           row.addEventListener('pointermove', e => {
-            if (e.pointerType !== 'mouse') return;
-            preview.style.left = `${Math.min(window.innerWidth - 170, e.clientX + 180)}px`;
-            preview.style.top = `${e.clientY}px`;
+            if (e.pointerType === 'touch') return;
+            movePreview(e);
           });
           row.addEventListener('pointerleave', () => preview.classList.remove('is-visible'));
         }
