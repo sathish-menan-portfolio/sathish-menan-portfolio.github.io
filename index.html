@@ -3625,7 +3625,9 @@
       background: var(--paper);
       cursor: pointer;
       box-shadow: 0 24px 54px rgba(0, 0, 0, .55);
-      transition: transform .5s var(--ease-out), opacity .5s var(--ease-out), filter .5s;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+      contain: layout style paint;
     }
 
     .cf-card img {
@@ -3633,11 +3635,6 @@
       height: 100%;
       object-fit: cover;
       pointer-events: none;
-    }
-
-    .cf-stage.is-dragging .cf-card,
-    .cf-stage.is-auto .cf-card {
-      transition: none;
     }
 
     .cf-arrow {
@@ -6946,19 +6943,30 @@
   </script>
 
   <script>
-    /* 3D coverflow: continuous fast auto-rotate, pause only on hover, drag, arrows, dots, keyboard */
+    /* 3D coverflow: silky GPU rAF loop, momentum ease on hover/resume & click */
     (function () {
       const stage = document.getElementById('cfStage');
       if (!stage) return;
       const cards = [...stage.querySelectorAll('.cf-card')];
       const dotsBox = document.getElementById('cfDots');
       const playBtn = document.getElementById('cfPlay');
-      const n = cards.length, SPEED = 0.72; // cards per second (continuous fast glide)
-      let pos = 0, index = 0, raf = 0, lastT = 0, resumeTimer = 0;
+      const titleEl = document.getElementById('cfTitle');
+      const textEl = document.getElementById('cfText');
+      const lbEl = document.getElementById('lightbox');
+      const flipEl = document.getElementById('flipbookView');
+      const n = cards.length, SPEED = 0.72; // cards per second
+      let cardW = cards[0].offsetWidth || 400;
+      let pos = 0, targetPos = null, vel = 0, index = 0, raf = 0, lastT = 0;
       let playing = !reducedMotion, inView = false, hover = false;
       let startX = null, dragX = 0, moved = false;
 
       const wrap = v => ((v % n) + n) % n;
+      const shortestDelta = (from, to) => {
+        let d = wrap(to - from);
+        if (d > n / 2) d -= n;
+        return d;
+      };
+
       const dots = cards.map((c, i) => {
         const d = document.createElement('button');
         d.type = 'button';
@@ -6969,85 +6977,102 @@
       });
 
       function layout(p) {
-        const w = cards[0].offsetWidth;
-        cards.forEach((card, i) => {
+        for (let i = 0; i < n; i++) {
           let d = wrap(i - p);
           if (d > n / 2) d -= n;
           const a = Math.abs(d), s = Math.sign(d);
-          const x = s * (Math.min(a, 1) * w * 0.52 + Math.max(0, a - 1) * w * 0.27);
-          card.style.transform = `translateX(${x}px) scale(${Math.max(0.4, 1 - a * 0.17)})`;
+          const x = s * (Math.min(a, 1) * cardW * 0.52 + Math.max(0, a - 1) * cardW * 0.27);
+          const sc = Math.max(0.4, 1 - a * 0.17);
+          const edgeFade = a > 2.3 ? Math.max(0, (3.15 - a) / 0.85) : 1;
+          const op = edgeFade * Math.max(0.42, 1 - a * 0.22);
+          const card = cards[i];
+          card.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0) scale(${sc.toFixed(4)})`;
           card.style.zIndex = String(100 - Math.round(a * 10));
-          card.style.opacity = a > 3.2 ? '0' : '1';
-          card.style.pointerEvents = a > 3.2 ? 'none' : '';
-          card.style.filter = `brightness(${Math.max(0.45, 1 - a * 0.22)})`;
-        });
+          card.style.opacity = op.toFixed(3);
+          card.style.pointerEvents = a > 3.0 ? 'none' : '';
+        }
       }
 
       function syncMeta() {
         cards.forEach((c, i) => { c.tabIndex = i === index ? 0 : -1; });
         dots.forEach((d, i) => d.setAttribute('aria-current', String(i === index)));
-        document.getElementById('cfTitle').textContent = cards[index].getAttribute('aria-label');
-        document.getElementById('cfText').textContent = cards[index].dataset.cap;
+        titleEl.textContent = cards[index].getAttribute('aria-label');
+        textEl.textContent = cards[index].dataset.cap;
       }
 
-      function update() {
-        layout(pos);
-        syncMeta();
+      function isOverlayOpen() {
+        return lbEl.classList.contains('open') || flipEl.classList.contains('open');
       }
 
-      function canRun() {
-        const lightboxOpen = document.getElementById('lightbox').classList.contains('open');
-        const flipOpen = document.getElementById('flipbookView').classList.contains('open');
-        return playing && inView && !hover && startX === null && !document.hidden && !lightboxOpen && !flipOpen;
+      function ensureLoop() {
+        if (raf || document.hidden || !inView || startX !== null || isOverlayOpen()) return;
+        lastT = 0;
+        raf = requestAnimationFrame(tick);
       }
 
       function stopLoop() {
         cancelAnimationFrame(raf);
         raf = 0;
-        stage.classList.remove('is-auto');
       }
 
       function tick(now) {
-        if (!canRun()) { stopLoop(); return; }
-        const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 0;
+        if (document.hidden || !inView || startX !== null || isOverlayOpen()) {
+          stopLoop();
+          return;
+        }
+        const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 0.016;
         lastT = now;
-        pos = wrap(pos + SPEED * dt);
+        let active = false;
+
+        if (targetPos !== null) {
+          const diff = shortestDelta(pos, targetPos);
+          if (Math.abs(diff) < 0.002) {
+            pos = wrap(targetPos);
+            targetPos = null;
+          } else {
+            pos = wrap(pos + diff * (1 - Math.exp(-12 * dt)));
+            active = true;
+          }
+        } else {
+          const wantVel = (playing && !hover) ? SPEED : 0;
+          vel += (wantVel - vel) * (1 - Math.exp(-9 * dt));
+          if (Math.abs(vel) > 0.002) {
+            pos = wrap(pos + vel * dt);
+            active = true;
+          } else {
+            vel = 0;
+          }
+        }
+
         layout(pos);
         const nearest = wrap(Math.round(pos));
         if (nearest !== index) {
           index = nearest;
           syncMeta();
         }
-        raf = requestAnimationFrame(tick);
-      }
 
-      function schedule(delay = 0) {
-        clearTimeout(resumeTimer);
-        if (!canRun()) { stopLoop(); return; }
-        if (delay > 0) {
-          stopLoop();
-          resumeTimer = setTimeout(() => schedule(0), delay);
-          return;
-        }
-        if (!raf) {
-          stage.classList.add('is-auto');
-          lastT = 0;
-          raf = requestAnimationFrame(tick);
-        }
+        if (active || (playing && !hover)) raf = requestAnimationFrame(tick);
+        else stopLoop();
       }
 
       function go(i) {
-        stopLoop();
-        index = wrap(i);
-        pos = index;
-        update();
-        schedule(520);
+        const dest = wrap(i);
+        if (reducedMotion) {
+          pos = index = dest;
+          targetPos = null;
+          layout(pos);
+          syncMeta();
+          return;
+        }
+        targetPos = dest;
+        vel = 0;
+        ensureLoop();
       }
 
       function setPlaying(v) {
         playing = v;
         playBtn.textContent = v ? '\u275a\u275a Pause' : '\u25b6 Auto-rotate';
-        schedule();
+        if (playing && !hover) ensureLoop();
       }
 
       /* Capture phase: a side card rotates to front, only the front card opens the lightbox */
@@ -7057,15 +7082,16 @@
         if (card && cards.indexOf(card) !== index) { e.stopPropagation(); go(cards.indexOf(card)); }
       }, true);
 
-      stage.querySelector('.cf-prev').addEventListener('click', () => go(index - 1));
-      stage.querySelector('.cf-next').addEventListener('click', () => go(index + 1));
+      stage.querySelector('.cf-prev').addEventListener('click', () => go((targetPos ?? index) - 1));
+      stage.querySelector('.cf-next').addEventListener('click', () => go((targetPos ?? index) + 1));
       playBtn.addEventListener('click', () => setPlaying(!playing));
 
       stage.addEventListener('keydown', e => {
         if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
           e.preventDefault();
-          go(index + (e.key === 'ArrowRight' ? 1 : -1));
-          cards[index].focus({ preventScroll: true });
+          const nextIdx = wrap((targetPos ?? index) + (e.key === 'ArrowRight' ? 1 : -1));
+          go(nextIdx);
+          cards[nextIdx].focus({ preventScroll: true });
         }
         if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('cf-card')) { e.preventDefault(); e.target.click(); }
       });
@@ -7073,23 +7099,21 @@
       stage.addEventListener('pointerdown', e => {
         moved = false;
         if (e.target.closest('.cf-arrow')) return;
-        startX = e.clientX; dragX = 0; stopLoop();
+        startX = e.clientX; dragX = 0; targetPos = null; vel = 0; stopLoop();
       });
       window.addEventListener('pointermove', e => {
         if (startX === null) return;
         dragX = e.clientX - startX;
         if (Math.abs(dragX) > 6) {
           moved = true;
-          stage.classList.add('is-dragging');
-          layout(pos - dragX / (cards[0].offsetWidth * 0.52));
+          layout(pos - dragX / (cardW * 0.52));
         }
       });
       const release = () => {
         if (startX === null) return;
         startX = null;
-        stage.classList.remove('is-dragging');
-        const shifted = pos - dragX / (cards[0].offsetWidth * 0.52);
-        let target = Math.round(shifted);
+        pos = wrap(pos - dragX / (cardW * 0.52));
+        let target = Math.round(pos);
         if (Math.abs(dragX) > 40 && target === Math.round(pos)) target += dragX < 0 ? 1 : -1;
         go(target);
       };
@@ -7097,18 +7121,22 @@
       window.addEventListener('pointercancel', release);
 
       stage.addEventListener('pointerover', e => {
-        if (e.pointerType === 'mouse' && e.target.closest('.cf-card')) { hover = true; schedule(); }
+        if (e.pointerType === 'mouse' && e.target.closest('.cf-card')) { hover = true; }
       });
       stage.addEventListener('pointerout', e => {
         if (e.pointerType === 'mouse' && e.target.closest('.cf-card') && !e.relatedTarget?.closest?.('.cf-card')) {
-          hover = false; schedule();
+          hover = false; ensureLoop();
         }
       });
-      document.addEventListener('visibilitychange', () => schedule());
-      new IntersectionObserver(en => { inView = en[0].isIntersecting; schedule(); }, { threshold: 0.05 }).observe(stage);
-      window.addEventListener('resize', () => layout(pos));
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) ensureLoop(); else stopLoop(); });
+      new IntersectionObserver(en => {
+        inView = en[0].isIntersecting;
+        if (inView) ensureLoop(); else stopLoop();
+      }, { threshold: 0.05 }).observe(stage);
+      window.addEventListener('resize', () => { cardW = cards[0].offsetWidth || 400; layout(pos); });
 
-      update();
+      layout(pos);
+      syncMeta();
       setPlaying(playing);
     })();
   </script>
