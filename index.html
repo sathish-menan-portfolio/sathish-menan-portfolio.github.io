@@ -4125,16 +4125,90 @@
     }
 
     .x-video {
+      position: relative;
       aspect-ratio: 16/9;
       border-radius: var(--radius-md);
       overflow: hidden;
       background: var(--bg-sage);
+      border: 1px solid var(--glass-border);
     }
 
-    .x-video video {
+    .x-video video,
+    .x-video iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .x-video-facade {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      background: #0B120E;
+    }
+
+    .x-video-facade img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      filter: brightness(0.68);
+      transition: transform 0.6s var(--ease-out), filter 0.4s ease;
+    }
+
+    .x-video-facade:hover img {
+      transform: scale(1.03);
+      filter: brightness(0.8);
+    }
+
+    .x-video-play {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      background: rgba(11, 18, 14, 0.84);
+      border: 1px solid rgba(52, 168, 116, 0.55);
+      backdrop-filter: blur(14px);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+      transition: transform 0.35s var(--ease-out), background 0.3s ease, color 0.3s ease;
+    }
+
+    .x-video-play-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--leaf);
+      color: #0B120E;
+      font-size: 13px;
+      padding-left: 2px;
+    }
+
+    .x-video-facade:hover .x-video-play {
+      transform: scale(1.05);
+      background: var(--leaf);
+      color: #0B120E;
+    }
+
+    .x-video-facade:hover .x-video-play-dot {
+      background: #0B120E;
+      color: var(--leaf);
     }
 
     .x-strip {
@@ -7326,15 +7400,25 @@
           if (card) card.hidden = true;
         }));
 
-      /* Walkthrough */
+      /* Walkthrough (Google Drive click-to-play facade — only loads & plays on user click) */
       const walk = document.getElementById('walkStage');
-      const video = document.createElement('video');
-      Object.assign(video, { controls: true, muted: true, playsInline: true, preload: 'metadata', poster: 'assets/video/walkthrough-poster.webp' });
-      const source = document.createElement('source');
-      source.src = 'assets/video/walkthrough.mp4'; source.type = 'video/mp4';
-      source.onerror = () => { if (preview) walk.replaceChildren(slot('assets/video/walkthrough.mp4')); else document.getElementById('walkBlock').hidden = true; refresh(); };
-      video.addEventListener('play', () => track('walkthrough_play'), { once: true });
-      video.appendChild(source); walk.appendChild(video);
+      if (walk) {
+        const facade = document.createElement('button');
+        facade.type = 'button';
+        facade.className = 'x-video-facade';
+        facade.setAttribute('aria-label', 'Play 3D Walkthrough Video');
+        facade.innerHTML = `<img src="assets/web/resort-terraces-3d.webp" alt="3D Walkthrough preview" loading="lazy" decoding="async" /><span class="x-video-play"><span class="x-video-play-dot" aria-hidden="true">▶</span><span>Play Walkthrough</span></span>`;
+        facade.addEventListener('click', () => {
+          track('walkthrough_play');
+          const iframe = document.createElement('iframe');
+          iframe.src = 'https://drive.google.com/file/d/1aGGFK0M4SgWLGwLYQTgyojVdD-hdN8lc/preview?autoplay=1';
+          iframe.title = 'Sathish Menan C. — 3D Walkthrough';
+          iframe.allow = 'autoplay; fullscreen';
+          iframe.allowFullscreen = true;
+          walk.replaceChildren(iframe);
+        }, { once: true });
+        walk.appendChild(facade);
+      }
 
       /* Plants: [file, common, botanical, type, where used, flowering months 1-12] */
       const PLANTS = [
