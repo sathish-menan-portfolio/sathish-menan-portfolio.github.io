@@ -1,0 +1,47 @@
+ADD THESE FILES (names must match exactly, all lowercase)
+
+assets/resume.pdf
+
+assets/video/walkthrough.mp4            16:9, H.264, 30-60 sec, under 15 MB
+assets/video/walkthrough-poster.webp    16:9
+
+assets/web/social-preview.jpg           1200x630
+
+Masterplan, 16:10, all the same canvas size; layers need transparent backgrounds
+assets/web/plan-base.webp
+assets/web/plan-zoning.webp
+assets/web/plan-circulation.webp
+assets/web/plan-planting.webp
+assets/web/plan-water.webp
+
+Day and night, same camera, 16:9
+assets/web/daynight-day.webp
+assets/web/daynight-night.webp
+
+Sketches, 4:3
+assets/web/sketch-01.webp
+assets/web/sketch-02.webp
+assets/web/sketch-03.webp
+assets/web/sketch-04.webp
+assets/web/sketch-05.webp
+assets/web/sketch-06.webp
+
+Plant photos, 4:3, about 800x600
+assets/plants/royal-palm.webp
+assets/plants/date-palm.webp
+assets/plants/areca-palm.webp
+assets/plants/coconut.webp
+assets/plants/bismarck-palm.webp
+assets/plants/travellers-palm.webp
+assets/plants/gulmohar.webp
+assets/plants/copper-pod.webp
+assets/plants/lagerstroemia.webp
+assets/plants/plumeria.webp
+assets/plants/ixora.webp
+assets/plants/hibiscus.webp
+assets/plants/bougainvillea.webp
+assets/plants/duranta-gold.webp
+assets/plants/dracaena-red.webp
+assets/plants/heliconia.webp
+assets/plants/spider-lily.webp
+assets/plants/fountain-grass.webp
