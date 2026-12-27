@@ -3401,7 +3401,8 @@
       pointer-events: none;
     }
 
-    .cf-stage.is-dragging .cf-card {
+    .cf-stage.is-dragging .cf-card,
+    .cf-stage.is-auto .cf-card {
       transition: none;
     }
 
@@ -6632,16 +6633,16 @@
   </script>
 
   <script>
-    /* 3D coverflow: infinite loop, auto-rotate, drag, arrows, dots, keyboard */
+    /* 3D coverflow: continuous fast auto-rotate, pause only on hover, drag, arrows, dots, keyboard */
     (function () {
       const stage = document.getElementById('cfStage');
       if (!stage) return;
-      const section = stage.closest('section');
       const cards = [...stage.querySelectorAll('.cf-card')];
       const dotsBox = document.getElementById('cfDots');
       const playBtn = document.getElementById('cfPlay');
-      const n = cards.length, DELAY = 1400;
-      let index = 0, timer = 0, playing = !reducedMotion, inView = false, hover = false;
+      const n = cards.length, SPEED = 0.72; // cards per second (continuous fast glide)
+      let pos = 0, index = 0, raf = 0, lastT = 0, resumeTimer = 0;
+      let playing = !reducedMotion, inView = false, hover = false;
       let startX = null, dragX = 0, moved = false;
 
       const wrap = v => ((v % n) + n) % n;
@@ -6654,10 +6655,10 @@
         return d;
       });
 
-      function layout(pos) {
+      function layout(p) {
         const w = cards[0].offsetWidth;
         cards.forEach((card, i) => {
-          let d = wrap(i - pos);
+          let d = wrap(i - p);
           if (d > n / 2) d -= n;
           const a = Math.abs(d), s = Math.sign(d);
           const x = s * (Math.min(a, 1) * w * 0.52 + Math.max(0, a - 1) * w * 0.27);
@@ -6669,26 +6670,66 @@
         });
       }
 
-      function update() {
-        layout(index);
+      function syncMeta() {
         cards.forEach((c, i) => { c.tabIndex = i === index ? 0 : -1; });
         dots.forEach((d, i) => d.setAttribute('aria-current', String(i === index)));
         document.getElementById('cfTitle').textContent = cards[index].getAttribute('aria-label');
         document.getElementById('cfText').textContent = cards[index].dataset.cap;
       }
 
-      function schedule() {
-        clearTimeout(timer);
-        const lightboxOpen = document.getElementById('lightbox').classList.contains('open');
-        const flipOpen = document.getElementById('flipbookView').classList.contains('open');
-        if (!playing || !inView || hover || startX !== null) return;
-        timer = setTimeout(() => {
-          if (!document.hidden && !lightboxOpen && !flipOpen && !document.getElementById('lightbox').classList.contains('open')) { index = wrap(index + 1); update(); }
-          schedule();
-        }, DELAY);
+      function update() {
+        layout(pos);
+        syncMeta();
       }
 
-      function go(i) { index = wrap(i); update(); schedule(); }
+      function canRun() {
+        const lightboxOpen = document.getElementById('lightbox').classList.contains('open');
+        const flipOpen = document.getElementById('flipbookView').classList.contains('open');
+        return playing && inView && !hover && startX === null && !document.hidden && !lightboxOpen && !flipOpen;
+      }
+
+      function stopLoop() {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        stage.classList.remove('is-auto');
+      }
+
+      function tick(now) {
+        if (!canRun()) { stopLoop(); return; }
+        const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 0;
+        lastT = now;
+        pos = wrap(pos + SPEED * dt);
+        layout(pos);
+        const nearest = wrap(Math.round(pos));
+        if (nearest !== index) {
+          index = nearest;
+          syncMeta();
+        }
+        raf = requestAnimationFrame(tick);
+      }
+
+      function schedule(delay = 0) {
+        clearTimeout(resumeTimer);
+        if (!canRun()) { stopLoop(); return; }
+        if (delay > 0) {
+          stopLoop();
+          resumeTimer = setTimeout(() => schedule(0), delay);
+          return;
+        }
+        if (!raf) {
+          stage.classList.add('is-auto');
+          lastT = 0;
+          raf = requestAnimationFrame(tick);
+        }
+      }
+
+      function go(i) {
+        stopLoop();
+        index = wrap(i);
+        pos = index;
+        update();
+        schedule(520);
+      }
 
       function setPlaying(v) {
         playing = v;
@@ -6719,20 +6760,25 @@
       stage.addEventListener('pointerdown', e => {
         moved = false;
         if (e.target.closest('.cf-arrow')) return;
-        startX = e.clientX; dragX = 0; schedule();
+        startX = e.clientX; dragX = 0; stopLoop();
       });
       window.addEventListener('pointermove', e => {
         if (startX === null) return;
         dragX = e.clientX - startX;
-        if (Math.abs(dragX) > 6) { moved = true; stage.classList.add('is-dragging'); layout(index - dragX / (cards[0].offsetWidth * 0.52)); }
+        if (Math.abs(dragX) > 6) {
+          moved = true;
+          stage.classList.add('is-dragging');
+          layout(pos - dragX / (cards[0].offsetWidth * 0.52));
+        }
       });
       const release = () => {
         if (startX === null) return;
         startX = null;
         stage.classList.remove('is-dragging');
-        let steps = Math.round(-dragX / (cards[0].offsetWidth * 0.52));
-        if (!steps && Math.abs(dragX) > 40) steps = dragX < 0 ? 1 : -1;
-        go(index + steps);
+        const shifted = pos - dragX / (cards[0].offsetWidth * 0.52);
+        let target = Math.round(shifted);
+        if (Math.abs(dragX) > 40 && target === Math.round(pos)) target += dragX < 0 ? 1 : -1;
+        go(target);
       };
       window.addEventListener('pointerup', release);
       window.addEventListener('pointercancel', release);
@@ -6745,9 +6791,9 @@
           hover = false; schedule();
         }
       });
-      document.addEventListener('visibilitychange', schedule);
-      new IntersectionObserver(en => { inView = en[0].isIntersecting; schedule(); }, { threshold: 0.1 }).observe(stage);
-      window.addEventListener('resize', () => layout(index));
+      document.addEventListener('visibilitychange', () => schedule());
+      new IntersectionObserver(en => { inView = en[0].isIntersecting; schedule(); }, { threshold: 0.05 }).observe(stage);
+      window.addEventListener('resize', () => layout(pos));
 
       update();
       setPlaying(playing);
