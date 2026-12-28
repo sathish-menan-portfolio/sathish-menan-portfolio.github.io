@@ -1647,11 +1647,40 @@
       justify-content: space-between;
       align-items: center;
       gap: 20px;
-      padding: 28px 10px;
+      padding: 22px 10px;
       text-align: left;
       border-bottom: 1px solid rgba(149, 213, 178, 0.14);
       cursor: pointer;
       transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .case-row-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .case-row-thumb {
+      width: 96px;
+      height: 62px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(149, 213, 178, 0.2);
+      background: var(--paper);
+    }
+
+    .case-row-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s var(--ease-out);
+    }
+
+    .case-row:hover .case-row-thumb img {
+      transform: scale(1.06);
     }
 
     .case-row:hover,
@@ -1924,7 +1953,16 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 12px;
-        padding: 20px 6px;
+        padding: 18px 6px;
+      }
+
+      .case-row-left {
+        gap: 12px;
+      }
+
+      .case-row-thumb {
+        width: 72px;
+        height: 48px;
       }
 
       .case-row:hover .case-row-main {
@@ -4838,9 +4876,12 @@
 
         <div class="case-list" id="caseStudyList">
           <button type="button" class="case-row" data-case="arrival" data-image="assets/web/resort-arrival.webp">
-            <div class="case-row-main">
-              <h4 class="case-row-title">Arrival Sequence &amp; Coastal Flora</h4>
-              <span class="case-row-sub">Lagerstroemia Archway • Signature Coastal Palms &amp; Thematic Walks</span>
+            <div class="case-row-left">
+              <div class="case-row-thumb"><img src="assets/web/resort-arrival.webp" alt="Arrival Sequence &amp; Coastal Flora" loading="lazy" decoding="async" /></div>
+              <div class="case-row-main">
+                <h4 class="case-row-title">Arrival Sequence &amp; Coastal Flora</h4>
+                <span class="case-row-sub">Lagerstroemia Archway • Signature Coastal Palms &amp; Thematic Walks</span>
+              </div>
             </div>
             <div class="case-row-meta">
               <span class="case-row-tag">01 · PLANTING</span>
@@ -4849,9 +4890,12 @@
           </button>
 
           <button type="button" class="case-row" data-case="fountain" data-image="assets/web/resort-fountain-cad.webp">
-            <div class="case-row-main">
-              <h4 class="case-row-title">Grand Fountain Court</h4>
-              <span class="case-row-sub">AutoCAD 2D Geometry • 9945 mm Scalloped Basin &amp; Tropical Borders</span>
+            <div class="case-row-left">
+              <div class="case-row-thumb"><img src="assets/web/resort-fountain-cad.webp" alt="Grand Fountain Court" loading="lazy" decoding="async" /></div>
+              <div class="case-row-main">
+                <h4 class="case-row-title">Grand Fountain Court</h4>
+                <span class="case-row-sub">AutoCAD 2D Geometry • 9945 mm Scalloped Basin &amp; Tropical Borders</span>
+              </div>
             </div>
             <div class="case-row-meta">
               <span class="case-row-tag">02 · CAD 2D</span>
@@ -4860,9 +4904,12 @@
           </button>
 
           <button type="button" class="case-row" data-case="amphitheatre" data-image="assets/web/resort-amphitheatre-detail.webp">
-            <div class="case-row-main">
-              <h4 class="case-row-title">Sunrise View Amphitheatre &amp; Terraces</h4>
-              <span class="case-row-sub">Brass Rails &amp; Podium • 3-Tier Modular Terraces &amp; Gulmohar Lawn</span>
+            <div class="case-row-left">
+              <div class="case-row-thumb"><img src="assets/web/resort-amphitheatre-detail.webp" alt="Sunrise View Amphitheatre &amp; Terraces" loading="lazy" decoding="async" /></div>
+              <div class="case-row-main">
+                <h4 class="case-row-title">Sunrise View Amphitheatre &amp; Terraces</h4>
+                <span class="case-row-sub">Brass Rails &amp; Podium • 3-Tier Modular Terraces &amp; Gulmohar Lawn</span>
+              </div>
             </div>
             <div class="case-row-meta">
               <span class="case-row-tag">03 · RENDER</span>
@@ -4871,9 +4918,12 @@
           </button>
 
           <button type="button" class="case-row" data-case="gazebo" data-image="assets/web/resort-gazebo.webp">
-            <div class="case-row-main">
-              <h4 class="case-row-title">Floating Gazebo &amp; Timber Bridge</h4>
-              <span class="case-row-sub">Octagonal Waterfront Pavilion • Stone Buddha &amp; Arched Crossing</span>
+            <div class="case-row-left">
+              <div class="case-row-thumb"><img src="assets/web/resort-gazebo.webp" alt="Floating Gazebo &amp; Timber Bridge" loading="lazy" decoding="async" /></div>
+              <div class="case-row-main">
+                <h4 class="case-row-title">Floating Gazebo &amp; Timber Bridge</h4>
+                <span class="case-row-sub">Octagonal Waterfront Pavilion • Stone Buddha &amp; Arched Crossing</span>
+              </div>
             </div>
             <div class="case-row-meta">
               <span class="case-row-tag">04 · WATERFRONT</span>
