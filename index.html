@@ -5004,44 +5004,6 @@
               </div>
             </div>
           </div>
-          <div class="glass-card ba-card">
-            <div class="ba-head">
-              <h4>Inward Courtyard House</h4><span class="mono" style="font-size:11px; color:var(--ink-muted);">First
-                AutoCAD Base Plan vs. Evolved Photoshop 2D Top View</span>
-            </div>
-            <div class="ba-stage" data-ba data-cursor="DRAG">
-              <div class="ba-layer ba-before"><img src="assets/web/courtyard-autocad.webp"
-                  srcset="assets/web/courtyard-autocad-800.webp 800w, assets/web/courtyard-autocad-1600.webp 1600w, assets/web/courtyard-autocad.webp 2000w"
-                  sizes="(max-width: 760px) 94vw, (max-width: 1200px) 84vw, 960px" alt="AutoCAD Base"
-                  data-title="Inward Courtyard — First AutoCAD Base Plan" data-file="assets/web/courtyard-autocad.webp"
-                  loading="lazy" decoding="async" /></div>
-              <div class="ba-layer ba-after"><img src="assets/web/courtyard-photoshop.webp"
-                  srcset="assets/web/courtyard-photoshop-800.webp 800w, assets/web/courtyard-photoshop-1600.webp 1600w, assets/web/courtyard-photoshop.webp 2000w"
-                  sizes="(max-width: 760px) 94vw, (max-width: 1200px) 84vw, 960px" alt="Photoshop 2D"
-                  data-title="Inward Courtyard — Evolved Photoshop 2D Top View"
-                  data-file="assets/web/courtyard-photoshop.webp" loading="lazy" decoding="async" /></div>
-              <span class="ba-badge before">AutoCAD Base</span><span class="ba-badge after">Photoshop 2D</span>
-              <div class="ba-handle">
-                <div class="ba-knob">↔</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="glass-card ba-card" id="dayNight">
-            <div class="ba-head">
-              <h4>Day and Night</h4><span class="mono" style="font-size:11px; color:var(--ink-muted);">The same view,
-                two
-                moods</span>
-            </div>
-            <div class="ba-stage" data-ba data-cursor="DRAG">
-              <div class="ba-layer ba-before" data-img="assets/web/daynight-day.webp" data-alt="Daytime render"></div>
-              <div class="ba-layer ba-after" data-img="assets/web/daynight-night.webp" data-alt="Night render"></div>
-              <span class="ba-badge before">Day</span><span class="ba-badge after">Night</span>
-              <div class="ba-handle">
-                <div class="ba-knob">↔</div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -7402,13 +7364,6 @@
         btn.setAttribute('aria-pressed', String(on)); btn.classList.toggle('active', on);
         document.querySelector(`[data-overlay="${btn.dataset.layer}"]`)?.classList.toggle('is-off', !on);
       }));
-
-      /* Day / night */
-      document.querySelectorAll('#dayNight .ba-layer').forEach(box =>
-        addImage(box, box.dataset.img, box.dataset.alt, () => {
-          const card = document.getElementById('dayNight');
-          if (card) card.hidden = true;
-        }));
 
       /* Walkthrough (Google Drive click-to-play facade — only loads & plays on user click) */
       const walk = document.getElementById('walkStage');
