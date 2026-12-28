@@ -5302,7 +5302,7 @@
   </div>
 
   <!-- CASE STUDY POPUP MODAL -->
-  <div class="case-hover-preview" id="caseHoverPreview" aria-hidden="true"><img src="" alt="" /></div>
+  <div class="case-hover-preview" id="caseHoverPreview" aria-hidden="true"><img src="assets/web/resort-arrival.webp" alt="" data-no-fallback /></div>
   <div class="case-modal" id="caseModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="caseModalTitle">
     <div class="case-modal-box">
       <button type="button" class="case-modal-close" id="caseModalClose">ESC ✕</button>
@@ -5555,6 +5555,7 @@
     }
 
     function attachFallback(img, tag) {
+      if (img.hasAttribute('data-no-fallback')) return;
       if (!img.hasAttribute('loading') && !img.closest('#heroVisual')) img.loading = 'lazy';
       if (!img.hasAttribute('decoding')) img.decoding = 'async';
 
